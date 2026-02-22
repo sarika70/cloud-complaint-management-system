@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body>
+<h2>Admin Dashboard</h2>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>Complaint</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+{% for c in complaints %}
+<tr>
+    <td>{{ c.id }}</td>
+    <td>{{ c.username }}</td>
+    <td>{{ c.text }}</td>
+    <td>{{ c.status }}</td>
+    <td><a href="/update_status/{{ c.id }}">Mark Resolved</a></td>
+</tr>
+{% endfor %}
+</table>
+<a href="/logout">Logout</a>
+</body>
+</html>
